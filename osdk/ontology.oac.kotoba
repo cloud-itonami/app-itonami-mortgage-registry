@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-mortgage-registry
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mortgageregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-mortgage-registry")
+  (:iri-base "https://itonami.cloud/ns/mortgage-registry#")
+
+  (class :mortgage-registry/Jurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:mortgage-registry/DomainGovernedArtifact])
+    (:primary-key :mortgage-registry/entityId)
+    (:required [:mortgage-registry/entityId :mortgage-registry/jurisdictionCode :mortgage-registry/jurisdictionName :mortgage-registry/legalSystemFamily :mortgage-registry/currencyCode :mortgage-registry/lastVerifiedAt])
+    (:invariant "Every MortgageProcedure and SupportProgramme must be scoped to exactly one Jurisdiction; cross-jurisdiction links are forbidden.")
+    (:meaning "governs"))
+
+  (class :mortgage-registry/MortgageProcedure
+    (:extends [:kotoba/Resource])
+    (:implements [:mortgage-registry/DomainGovernedArtifact])
+    (:primary-key :mortgage-registry/entityId)
+    (:required [:mortgage-registry/entityId :mortgage-registry/procedureName :mortgage-registry/procedurePhase :mortgage-registry/mandatoryStepCount :mortgage-registry/estimatedDurationDays :mortgage-registry/requiresNotary :mortgage-registry/isPubliclyRegisterable])
+    (:invariant "ProcedureStep.stepOrder values within a single MortgageProcedure must form a contiguous sequence starting at 1 with no gaps or duplicates.")
+    (:meaning "orders"))
+
+  (class :mortgage-registry/SupportProgramme
+    (:extends [:kotoba/Resource])
+    (:implements [:mortgage-registry/DomainGovernedArtifact])
+    (:primary-key :mortgage-registry/entityId)
+    (:required [:mortgage-registry/entityId :mortgage-registry/programmeName :mortgage-registry/programmeType :mortgage-registry/coverageRatioPercent :mortgage-registry/incomeLimitThreshold :mortgage-registry/isActive :mortgage-registry/effectiveFrom])
+    (:invariant "A SupportProgramme cannot be active unless all of its linked EligibilityCriterion records have isVerified set to true.")
+    (:meaning "filters"))
+
+  (class :mortgage-registry/Organization
+    (:extends [:kotoba/Resource])
+    (:implements [:mortgage-registry/DomainGovernedArtifact])
+    (:primary-key :mortgage-registry/entityId)
+    (:required [:mortgage-registry/entityId :mortgage-registry/organizationName :mortgage-registry/organizationType :mortgage-registry/registrationNumber :mortgage-registry/isRegulated :mortgage-registry/foundedYear])
+    (:invariant "An Organization with isRegulated set to true must have a non-empty registrationNumber.")
+    (:meaning "constrains"))
+
+  (class :mortgage-registry/ProcedureStep
+    (:extends [:kotoba/Resource])
+    (:implements [:mortgage-registry/DomainGovernedArtifact])
+    (:primary-key :mortgage-registry/entityId)
+    (:required [:mortgage-registry/entityId :mortgage-registry/stepOrder :mortgage-registry/stepDescription :mortgage-registry/isMandatory :mortgage-registry/requiredDocumentCount :mortgage-registry/estimatedDurationHours])
+    (:invariant "Once a Jurisdiction's lastVerifiedAt is set, no property other than lastVerifiedAt may be modified without creating a new versioned record.")
+    (:meaning "protects"))
+
+  (class :mortgage-registry/EligibilityCriterion
+    (:extends [:kotoba/Resource])
+    (:implements [:mortgage-registry/DomainGovernedArtifact])
+    (:primary-key :mortgage-registry/entityId)
+    (:required [:mortgage-registry/entityId :mortgage-registry/criterionDescription :mortgage-registry/criterionCategory :mortgage-registry/isVerified :mortgage-registry/verificationDate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A specific criterion that a borrower or property must satisfy to qualify for a support programme."))
+
+  (relation :mortgage-registry/jurisdictionHasProcedure
+    (:from :mortgage-registry/Jurisdiction)
+    (:to :mortgage-registry/MortgageProcedure)
+    (:foreign-key :mortgage-registry/entityId))
+
+  (relation :mortgage-registry/jurisdictionHasSupportProgramme
+    (:from :mortgage-registry/Jurisdiction)
+    (:to :mortgage-registry/SupportProgramme)
+    (:foreign-key :mortgage-registry/entityId))
+
+  (relation :mortgage-registry/procedureContainsStep
+    (:from :mortgage-registry/MortgageProcedure)
+    (:to :mortgage-registry/ProcedureStep)
+    (:foreign-key :mortgage-registry/entityId))
+
+  (relation :mortgage-registry/organizationOperatesProcedure
+    (:from :mortgage-registry/Organization)
+    (:to :mortgage-registry/MortgageProcedure)
+    (:foreign-key :mortgage-registry/entityId))
+
+  (relation :mortgage-registry/supportProgrammeHasCriterion
+    (:from :mortgage-registry/SupportProgramme)
+    (:to :mortgage-registry/EligibilityCriterion)
+    (:foreign-key :mortgage-registry/entityId))
+
+  (action :mortgage-registry/verify-jurisdiction-catalog
+    (:target :mortgage-registry/Jurisdiction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify the jurisdiction record against official sources and update the lastVerifiedAt timestamp."))
+
+  (action :mortgage-registry/activate-support-programme
+    (:target :mortgage-registry/SupportProgramme)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a support programme as active and record the effectiveFrom timestamp."))
+
+  (action :mortgage-registry/deactivate-support-programme
+    (:target :mortgage-registry/SupportProgramme)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a support programme as inactive, halting new eligibility assessments."))
+
+  (action :mortgage-registry/register-procedure-step
+    (:target :mortgage-registry/ProcedureStep)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add or update a procedure step within a mortgage procedure, enforcing sequential ordering."))
+
+  (action :mortgage-registry/verify-eligibility-criterion
+    (:target :mortgage-registry/EligibilityCriterion)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirm an eligibility criterion against official documentation and update the verificationDate."))
+
+)
