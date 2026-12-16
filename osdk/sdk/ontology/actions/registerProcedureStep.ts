@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerProcedureStep {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    documentationRequired: {
+      displayName: 'DocumentationRequired';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,20 +59,32 @@ export namespace registerProcedureStep {
       nullable: false;
       type: 'string';
     };
-    isMandatory: {
-      displayName: 'IsMandatory';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    requiredDocumentCount: {
-      displayName: 'RequiredDocumentCount';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stepDescription: {
       displayName: 'StepDescription';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    stepName: {
+      displayName: 'StepName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +110,14 @@ export namespace registerProcedureStep {
   };
 
   /**
-   * Add or update a procedure step within a mortgage procedure, enforcing sequential ordering.
+   * Create or update a procedure step record within a mortgage procedure, enforcing sequential ordering and documentation requirements.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly documentationRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,11 +129,15 @@ export namespace registerProcedureStep {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMandatory: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly requiredDocumentCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stepDescription: ActionParam.PrimitiveType<'string'>;
+
+    readonly stepName: ActionParam.PrimitiveType<'string'>;
 
     readonly stepOrder: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +149,7 @@ export namespace registerProcedureStep {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add or update a procedure step within a mortgage procedure, enforcing sequential ordering.
+     * Create or update a procedure step record within a mortgage procedure, enforcing sequential ordering and documentation requirements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerProcedureStep.Params,
@@ -132,21 +164,25 @@ export namespace registerProcedureStep {
 }
 
 /**
- * Add or update a procedure step within a mortgage procedure, enforcing sequential ordering.
+ * Create or update a procedure step record within a mortgage procedure, enforcing sequential ordering and documentation requirements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [documentationRequired]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"double">} [estimatedDurationHours]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMandatory
- * @param {ActionParam.PrimitiveType<"integer">} [requiredDocumentCount]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} stepDescription
+ * @param {ActionParam.PrimitiveType<"string">} stepName
  * @param {ActionParam.PrimitiveType<"integer">} stepOrder
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace registerProcedureStep {
 export interface registerProcedureStep extends ActionDefinition<registerProcedureStep.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerProcedureStep';
-    description: 'Add or update a procedure step within a mortgage procedure, enforcing sequential ordering.';
+    description: 'Create or update a procedure step record within a mortgage procedure, enforcing sequential ordering and documentation requirements.';
     displayName: 'Register Procedure Step';
     modifiedEntities: {
       ProcedureStep: {

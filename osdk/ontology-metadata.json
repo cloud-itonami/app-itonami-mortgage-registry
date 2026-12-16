@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-support-programme": {
       "apiName": "activate-support-programme",
-      "description": "Mark a support programme as active and record the effectiveFrom timestamp.",
+      "description": "Set a support programme to active status, recording the activation timestamp and triggering downstream notification to linked organizations.",
       "displayName": "Activate Support Programme",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "coverageRatioPercent": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CoverageRatioPercent",
-          "required": true,
+          "displayName": "CoverageRatio",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -27,15 +36,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "effectiveFrom": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EffectiveFrom",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -118,15 +118,6 @@
             }
           }
         },
-        "incomeLimitThreshold": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "IncomeLimitThreshold",
-          "required": false,
-          "typeClasses": []
-        },
         "isActive": {
           "dataType": {
             "type": "boolean"
@@ -134,6 +125,33 @@
           "description": "",
           "displayName": "IsActive",
           "required": false,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "programmeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProgrammeCode",
+          "required": true,
           "typeClasses": []
         },
         "programmeName": {
@@ -152,6 +170,15 @@
           "description": "",
           "displayName": "ProgrammeType",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +205,7 @@
     },
     "deactivate-support-programme": {
       "apiName": "deactivate-support-programme",
-      "description": "Mark a support programme as inactive, halting new eligibility assessments.",
+      "description": "Set a support programme to inactive status, recording the deactivation timestamp and reason for retirement.",
       "displayName": "Deactivate Support Programme",
       "operations": [
         {
@@ -187,13 +214,22 @@
         }
       ],
       "parameters": {
-        "coverageRatioPercent": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CoverageRatioPercent",
-          "required": true,
+          "displayName": "CoverageRatio",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -203,15 +239,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "effectiveFrom": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EffectiveFrom",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -294,15 +321,6 @@
             }
           }
         },
-        "incomeLimitThreshold": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "IncomeLimitThreshold",
-          "required": false,
-          "typeClasses": []
-        },
         "isActive": {
           "dataType": {
             "type": "boolean"
@@ -310,6 +328,33 @@
           "description": "",
           "displayName": "IsActive",
           "required": false,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "programmeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProgrammeCode",
+          "required": true,
           "typeClasses": []
         },
         "programmeName": {
@@ -328,6 +373,15 @@
           "description": "",
           "displayName": "ProgrammeType",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +408,7 @@
     },
     "register-procedure-step": {
       "apiName": "register-procedure-step",
-      "description": "Add or update a procedure step within a mortgage procedure, enforcing sequential ordering.",
+      "description": "Create or update a procedure step record within a mortgage procedure, enforcing sequential ordering and documentation requirements.",
       "displayName": "Register Procedure Step",
       "operations": [
         {
@@ -363,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -370,6 +433,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "documentationRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DocumentationRequired",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -461,21 +533,30 @@
             }
           }
         },
-        "isMandatory": {
+        "lastUpdated": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsMandatory",
-          "required": true,
+          "displayName": "LastUpdated",
+          "required": false,
           "typeClasses": []
         },
-        "requiredDocumentCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequiredDocumentCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -485,6 +566,15 @@
           },
           "description": "",
           "displayName": "StepDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "stepName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StepName",
           "required": true,
           "typeClasses": []
         },
@@ -521,7 +611,7 @@
     },
     "verify-eligibility-criterion": {
       "apiName": "verify-eligibility-criterion",
-      "description": "Confirm an eligibility criterion against official documentation and update the verificationDate.",
+      "description": "Mark an eligibility criterion as verified against current regulatory data, updating its validation digest and timestamp.",
       "displayName": "Verify Eligibility Criterion",
       "operations": [
         {
@@ -530,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -539,12 +638,12 @@
           "required": true,
           "typeClasses": []
         },
-        "criterionCategory": {
+        "criterionCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CriterionCategory",
+          "displayName": "CriterionCode",
           "required": true,
           "typeClasses": []
         },
@@ -554,6 +653,15 @@
           },
           "description": "",
           "displayName": "CriterionDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "criterionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CriterionType",
           "required": true,
           "typeClasses": []
         },
@@ -637,13 +745,49 @@
             }
           }
         },
-        "isVerified": {
+        "isMandatory": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
-          "required": true,
+          "displayName": "IsMandatory",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "thresholdValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ThresholdValue",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -663,15 +807,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verificationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerificationDate",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-eligibility-criterion",
@@ -679,7 +814,7 @@
     },
     "verify-jurisdiction-catalog": {
       "apiName": "verify-jurisdiction-catalog",
-      "description": "Re-verify the jurisdiction record against official sources and update the lastVerifiedAt timestamp.",
+      "description": "Trigger a catalog integrity check for a jurisdiction, validating that all linked procedures, programmes, and organizations have consistent versions.",
       "displayName": "Verify Jurisdiction Catalog",
       "operations": [
         {
@@ -688,6 +823,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CatalogVersion",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -695,15 +848,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "currencyCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrencyCode",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -804,12 +948,12 @@
           "required": true,
           "typeClasses": []
         },
-        "lastVerifiedAt": {
+        "lastUpdated": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastVerifiedAt",
+          "displayName": "LastUpdated",
           "required": false,
           "typeClasses": []
         },
@@ -820,6 +964,24 @@
           "description": "",
           "displayName": "LegalSystemFamily",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -847,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-mortgage-registry under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EligibilityCriterion": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,12 +1120,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "programme",
+          "apiName": "step",
           "cardinality": "ONE",
-          "displayName": "programme",
+          "displayName": "step",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupportProgramme.support-programme-has-criterion.EligibilityCriterion",
-          "objectTypeApiName": "SupportProgramme",
+          "linkTypeRid": "ri.ProcedureStep.step-requires-criterion.EligibilityCriterion",
+          "objectTypeApiName": "ProcedureStep",
           "status": "ACTIVE"
         }
       ],
@@ -979,7 +1133,7 @@
         "aliases": [],
         "apiName": "EligibilityCriterion",
         "datasources": [],
-        "description": "A specific criterion that a borrower or property must satisfy to qualify for a support programme.",
+        "description": "A rule or condition that must be satisfied for a borrower or procedure step to qualify under a jurisdiction's mortgage framework.",
         "displayName": "Eligibility Criterion",
         "icon": {
           "color": "#2D72D2",
@@ -989,6 +1143,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EligibilityCriterion.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1001,12 +1167,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "criterionCategory": {
+          "criterionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CriterionCategory",
-            "rid": "ri.EligibilityCriterion.criterionCategory",
+            "displayName": "CriterionCode",
+            "rid": "ri.EligibilityCriterion.criterionCode",
             "status": {
               "type": "active"
             },
@@ -1019,6 +1185,18 @@
             },
             "displayName": "CriterionDescription",
             "rid": "ri.EligibilityCriterion.criterionDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "criterionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CriterionType",
+            "rid": "ri.EligibilityCriterion.criterionType",
             "status": {
               "type": "active"
             },
@@ -1073,12 +1251,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isMandatory": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.EligibilityCriterion.isVerified",
+            "displayName": "IsMandatory",
+            "rid": "ri.EligibilityCriterion.isMandatory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdated",
+            "rid": "ri.EligibilityCriterion.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EligibilityCriterion.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EligibilityCriterion.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thresholdValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ThresholdValue",
+            "rid": "ri.EligibilityCriterion.thresholdValue",
             "status": {
               "type": "active"
             },
@@ -1108,18 +1334,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerificationDate",
-            "rid": "ri.EligibilityCriterion.verificationDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.EligibilityCriterion",
@@ -1131,7 +1345,7 @@
     "Jurisdiction": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1148,11 +1362,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "supportProgrammes",
+          "apiName": "programmes",
           "cardinality": "MANY",
-          "displayName": "supportProgrammes",
-          "linkTypeRid": "ri.Jurisdiction.jurisdiction-has-support-programme.SupportProgramme",
+          "displayName": "programmes",
+          "linkTypeRid": "ri.Jurisdiction.jurisdiction-operates-programme.SupportProgramme",
           "objectTypeApiName": "SupportProgramme",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mortgage-registry-to-repository-anchor.Jurisdiction",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mortgage-registry-to-canonical-parent.Jurisdiction",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1160,7 +1392,7 @@
         "aliases": [],
         "apiName": "Jurisdiction",
         "datasources": [],
-        "description": "A legal jurisdiction (country, state, or province) that governs mortgage lending procedure and public support programmes.",
+        "description": "A legal jurisdiction (country, state, or sub-national region) for which mortgage procedures, support programmes, and organizations are catalogued.",
         "displayName": "Jurisdiction",
         "icon": {
           "color": "#2D72D2",
@@ -1170,24 +1402,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.Jurisdiction.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Jurisdiction.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currencyCode": {
+          "catalogVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurrencyCode",
-            "rid": "ri.Jurisdiction.currencyCode",
+            "displayName": "CatalogVersion",
+            "rid": "ri.Jurisdiction.catalogVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Jurisdiction.createdAt",
             "status": {
               "type": "active"
             },
@@ -1266,12 +1510,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastVerifiedAt": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastVerifiedAt",
-            "rid": "ri.Jurisdiction.lastVerifiedAt",
+            "displayName": "LastUpdated",
+            "rid": "ri.Jurisdiction.lastUpdated",
             "status": {
               "type": "active"
             },
@@ -1284,6 +1528,30 @@
             },
             "displayName": "LegalSystemFamily",
             "rid": "ri.Jurisdiction.legalSystemFamily",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Jurisdiction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Jurisdiction.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1324,7 +1592,7 @@
     "MortgageProcedure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1350,11 +1618,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "operatingOrganization",
+          "apiName": "organization",
           "cardinality": "ONE",
-          "displayName": "operatingOrganization",
+          "displayName": "organization",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Organization.organization-operates-procedure.MortgageProcedure",
+          "linkTypeRid": "ri.Organization.organization-owns-procedure.MortgageProcedure",
           "objectTypeApiName": "Organization",
           "status": "ACTIVE"
         }
@@ -1363,7 +1631,7 @@
         "aliases": [],
         "apiName": "MortgageProcedure",
         "datasources": [],
-        "description": "A documented step-by-step procedure for originating, securing, or perfecting a mortgage loan within a jurisdiction.",
+        "description": "A documented procedure for originating, perfecting, or discharging a mortgage within a specific jurisdiction.",
         "displayName": "Mortgage Procedure",
         "icon": {
           "color": "#2D72D2",
@@ -1373,6 +1641,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MortgageProcedure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1445,24 +1725,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPubliclyRegisterable": {
+          "mandatoryNotary": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPubliclyRegisterable",
-            "rid": "ri.MortgageProcedure.isPubliclyRegisterable",
+            "displayName": "MandatoryNotary",
+            "rid": "ri.MortgageProcedure.mandatoryNotary",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mandatoryStepCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MandatoryStepCount",
-            "rid": "ri.MortgageProcedure.mandatoryStepCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MortgageProcedure.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "procedureCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcedureCategory",
+            "rid": "ri.MortgageProcedure.procedureCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "procedureCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcedureCode",
+            "rid": "ri.MortgageProcedure.procedureCode",
             "status": {
               "type": "active"
             },
@@ -1481,24 +1785,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "procedurePhase": {
+          "registrationRequired": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ProcedurePhase",
-            "rid": "ri.MortgageProcedure.procedurePhase",
+            "displayName": "RegistrationRequired",
+            "rid": "ri.MortgageProcedure.registrationRequired",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresNotary": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresNotary",
-            "rid": "ri.MortgageProcedure.requiresNotary",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MortgageProcedure.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1539,7 +1843,7 @@
     "Organization": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1548,10 +1852,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatedProcedures",
+          "apiName": "ownedProcedures",
           "cardinality": "MANY",
-          "displayName": "operatedProcedures",
-          "linkTypeRid": "ri.Organization.organization-operates-procedure.MortgageProcedure",
+          "displayName": "ownedProcedures",
+          "linkTypeRid": "ri.Organization.organization-owns-procedure.MortgageProcedure",
           "objectTypeApiName": "MortgageProcedure",
           "status": "ACTIVE"
         }
@@ -1560,7 +1864,7 @@
         "aliases": [],
         "apiName": "Organization",
         "datasources": [],
-        "description": "A public body, bank, notary office, or other entity that owns or operates a mortgage procedure or support programme.",
+        "description": "A legal entity (bank, notary office, registry authority, public body) that owns or operates mortgage procedures, support programmes, or eligibility criteria within a jurisdiction.",
         "displayName": "Organization",
         "icon": {
           "color": "#2D72D2",
@@ -1570,6 +1874,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Organization.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1618,18 +1934,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "foundedYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FoundedYear",
-            "rid": "ri.Organization.foundedYear",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1648,6 +1952,54 @@
             },
             "displayName": "IsRegulated",
             "rid": "ri.Organization.isRegulated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdated",
+            "rid": "ri.Organization.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "licenseNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LicenseNumber",
+            "rid": "ri.Organization.licenseNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Organization.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organizationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganizationCode",
+            "rid": "ri.Organization.organizationCode",
             "status": {
               "type": "active"
             },
@@ -1678,12 +2030,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationNumber": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistrationNumber",
-            "rid": "ri.Organization.registrationNumber",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Organization.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1724,7 +2076,7 @@
     "ProcedureStep": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1740,13 +2092,21 @@
           "linkTypeRid": "ri.MortgageProcedure.procedure-contains-step.ProcedureStep",
           "objectTypeApiName": "MortgageProcedure",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "requiredCriteria",
+          "cardinality": "MANY",
+          "displayName": "requiredCriteria",
+          "linkTypeRid": "ri.ProcedureStep.step-requires-criterion.EligibilityCriterion",
+          "objectTypeApiName": "EligibilityCriterion",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "ProcedureStep",
         "datasources": [],
-        "description": "An individual mandatory or optional step within a mortgage procedure, including responsible party and documentation requirements.",
+        "description": "An individual step within a mortgage procedure, ordered sequentially, with eligibility criteria and documentation requirements.",
         "displayName": "Procedure Step",
         "icon": {
           "color": "#2D72D2",
@@ -1756,12 +2116,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcedureStep.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ProcedureStep.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentationRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DocumentationRequired",
+            "rid": "ri.ProcedureStep.documentationRequired",
             "status": {
               "type": "active"
             },
@@ -1828,24 +2212,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMandatory": {
+          "lastUpdated": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsMandatory",
-            "rid": "ri.ProcedureStep.isMandatory",
+            "displayName": "LastUpdated",
+            "rid": "ri.ProcedureStep.lastUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredDocumentCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RequiredDocumentCount",
-            "rid": "ri.ProcedureStep.requiredDocumentCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcedureStep.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcedureStep.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1858,6 +2254,18 @@
             },
             "displayName": "StepDescription",
             "rid": "ri.ProcedureStep.stepDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stepName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StepName",
+            "rid": "ri.ProcedureStep.stepName",
             "status": {
               "type": "active"
             },
@@ -1910,7 +2318,7 @@
     "SupportProgramme": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1923,16 +2331,8 @@
           "cardinality": "ONE",
           "displayName": "jurisdiction",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Jurisdiction.jurisdiction-has-support-programme.SupportProgramme",
+          "linkTypeRid": "ri.Jurisdiction.jurisdiction-operates-programme.SupportProgramme",
           "objectTypeApiName": "Jurisdiction",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "criteria",
-          "cardinality": "MANY",
-          "displayName": "criteria",
-          "linkTypeRid": "ri.SupportProgramme.support-programme-has-criterion.EligibilityCriterion",
-          "objectTypeApiName": "EligibilityCriterion",
           "status": "ACTIVE"
         }
       ],
@@ -1940,7 +2340,7 @@
         "aliases": [],
         "apiName": "SupportProgramme",
         "datasources": [],
-        "description": "A public or quasi-public support programme (guarantee, subsidy, first-home scheme) available within a jurisdiction for mortgage borrowers.",
+        "description": "A public or quasi-public programme offering financial assistance, guarantees, or subsidies related to mortgage origination within a jurisdiction.",
         "displayName": "Support Programme",
         "icon": {
           "color": "#2D72D2",
@@ -1950,12 +2350,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coverageRatioPercent": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupportProgramme.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CoverageRatioPercent",
-            "rid": "ri.SupportProgramme.coverageRatioPercent",
+            "displayName": "CoverageRatio",
+            "rid": "ri.SupportProgramme.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1968,18 +2380,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SupportProgramme.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectiveFrom": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveFrom",
-            "rid": "ri.SupportProgramme.effectiveFrom",
             "status": {
               "type": "active"
             },
@@ -2034,24 +2434,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "incomeLimitThreshold": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "IncomeLimitThreshold",
-            "rid": "ri.SupportProgramme.incomeLimitThreshold",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isActive": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsActive",
             "rid": "ri.SupportProgramme.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdated",
+            "rid": "ri.SupportProgramme.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupportProgramme.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "programmeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProgrammeCode",
+            "rid": "ri.SupportProgramme.programmeCode",
             "status": {
               "type": "active"
             },
@@ -2076,6 +2500,18 @@
             },
             "displayName": "ProgrammeType",
             "rid": "ri.SupportProgramme.programmeType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupportProgramme.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2548,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mortgageRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "mortgageRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mortgage-registry-to-repository-anchor.Jurisdiction",
+          "objectTypeApiName": "Jurisdiction",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mortgageRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "mortgageRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mortgage-registry-to-canonical-parent.Jurisdiction",
+          "objectTypeApiName": "Jurisdiction",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMortgageRegistry",
-    "description": "A jurisdiction-keyed catalog of how a loan secured on real property is taken out and perfected, which public support programmes that jurisdiction operates, and which organizations own each of those.",
-    "displayName": "Mortgage Registry Ontology",
+    "description": "A jurisdiction-keyed reference catalog of how a loan secured on real property is taken out and perfected, which public support programmes that jurisdiction operates, and which organizations own each o",
+    "displayName": "Mortgage Procedure & Support Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mortgage-registry-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

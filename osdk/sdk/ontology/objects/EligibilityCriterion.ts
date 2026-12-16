@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportProgramme } from './SupportProgramme.js';
+import type { ProcedureStep } from './ProcedureStep.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,34 @@ import type {
 
 export namespace EligibilityCriterion {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'criterionCategory'
+    | 'criterionCode'
     | 'criterionDescription'
+    | 'criterionType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'isMandatory'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'thresholdValue'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationDate';
+    | 'validationDigest';
 
   export interface Links {
-    readonly programme: $SingleLinkAccessor<SupportProgramme>;
+    readonly step: $SingleLinkAccessor<ProcedureStep>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +54,21 @@ export namespace EligibilityCriterion {
     /**
      *   property status: active
      *
-     *   display name: 'CriterionCategory'
+     *   display name: 'CriterionCode'
      */
-    readonly criterionCategory: $PropType['string'] | undefined;
+    readonly criterionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CriterionDescription'
      */
     readonly criterionDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CriterionType'
+     */
+    readonly criterionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +96,33 @@ export namespace EligibilityCriterion {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsMandatory'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isMandatory: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThresholdValue'
+     */
+    readonly thresholdValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +135,6 @@ export namespace EligibilityCriterion {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationDate'
-     */
-    readonly verificationDate: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +165,7 @@ export interface EligibilityCriterion extends $ObjectTypeDefinition {
     strictProps: EligibilityCriterion.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EligibilityCriterion';
-    description: 'A specific criterion that a borrower or property must satisfy to qualify for a support programme.';
+    description: "A rule or condition that must be satisfied for a borrower or procedure step to qualify under a jurisdiction's mortgage framework.";
     displayName: 'Eligibility Criterion';
     icon: {
       type: 'blueprint';
@@ -139,18 +174,24 @@ export interface EligibilityCriterion extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      programme: $ObjectMetadata.Link<SupportProgramme, false>;
+      step: $ObjectMetadata.Link<ProcedureStep, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +201,21 @@ export interface EligibilityCriterion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CriterionCategory'
+       *   display name: 'CriterionCode'
        */
-      criterionCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      criterionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CriterionDescription'
        */
       criterionDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CriterionType'
+       */
+      criterionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +243,33 @@ export interface EligibilityCriterion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsMandatory'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThresholdValue'
+       */
+      thresholdValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +282,6 @@ export interface EligibilityCriterion extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationDate'
-       */
-      verificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.EligibilityCriterion';
     status: 'ACTIVE';
