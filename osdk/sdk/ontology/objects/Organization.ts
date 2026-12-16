@@ -17,24 +17,34 @@ import type {
 
 export namespace Organization {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'foundedYear'
     | 'governanceStatus'
     | 'isRegulated'
+    | 'lastUpdated'
+    | 'licenseNumber'
+    | 'ontologyVerificationState'
+    | 'organizationCode'
     | 'organizationName'
     | 'organizationType'
-    | 'registrationNumber'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatedProcedures: MortgageProcedure.ObjectSet;
+    readonly ownedProcedures: MortgageProcedure.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +72,6 @@ export namespace Organization {
     /**
      *   property status: active
      *
-     *   display name: 'FoundedYear'
-     */
-    readonly foundedYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -77,6 +81,30 @@ export namespace Organization {
      *   display name: 'IsRegulated'
      */
     readonly isRegulated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LicenseNumber'
+     */
+    readonly licenseNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrganizationCode'
+     */
+    readonly organizationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +120,9 @@ export namespace Organization {
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface Organization extends $ObjectTypeDefinition {
     strictProps: Organization.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Organization';
-    description: 'A public body, bank, notary office, or other entity that owns or operates a mortgage procedure or support programme.';
+    description: 'A legal entity (bank, notary office, registry authority, public body) that owns or operates mortgage procedures, support programmes, or eligibility criteria within a jurisdiction.';
     displayName: 'Organization';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface Organization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatedProcedures: $ObjectMetadata.Link<MortgageProcedure, true>;
+      ownedProcedures: $ObjectMetadata.Link<MortgageProcedure, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +219,6 @@ export interface Organization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FoundedYear'
-       */
-      foundedYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,6 +228,30 @@ export interface Organization extends $ObjectTypeDefinition {
        *   display name: 'IsRegulated'
        */
       isRegulated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LicenseNumber'
+       */
+      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrganizationCode'
+       */
+      organizationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +267,9 @@ export interface Organization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

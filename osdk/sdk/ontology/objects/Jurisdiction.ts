@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MortgageProcedure } from './MortgageProcedure.js';
 import type { SupportProgramme } from './SupportProgramme.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +20,48 @@ import type {
 
 export namespace Jurisdiction {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'catalogVersion'
     | 'createdAt'
-    | 'currencyCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'jurisdictionCode'
     | 'jurisdictionName'
-    | 'lastVerifiedAt'
+    | 'lastUpdated'
     | 'legalSystemFamily'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly procedures: MortgageProcedure.ObjectSet;
-    readonly supportProgrammes: SupportProgramme.ObjectSet;
+    readonly programmes: SupportProgramme.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrencyCode'
+     *   display name: 'CatalogVersion'
      */
-    readonly currencyCode: $PropType['string'] | undefined;
+    readonly catalogVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +101,27 @@ export namespace Jurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'LastVerifiedAt'
+     *   display name: 'LastUpdated'
      */
-    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LegalSystemFamily'
      */
     readonly legalSystemFamily: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +164,7 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
     strictProps: Jurisdiction.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Jurisdiction';
-    description: 'A legal jurisdiction (country, state, or province) that governs mortgage lending procedure and public support programmes.';
+    description: 'A legal jurisdiction (country, state, or sub-national region) for which mortgage procedures, support programmes, and organizations are catalogued.';
     displayName: 'Jurisdiction';
     icon: {
       type: 'blueprint';
@@ -148,14 +173,16 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       procedures: $ObjectMetadata.Link<MortgageProcedure, true>;
-      supportProgrammes: $ObjectMetadata.Link<SupportProgramme, true>;
+      programmes: $ObjectMetadata.Link<SupportProgramme, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +191,21 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrencyCode'
+       *   display name: 'CatalogVersion'
        */
-      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      catalogVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +245,27 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastVerifiedAt'
+       *   display name: 'LastUpdated'
        */
-      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LegalSystemFamily'
        */
       legalSystemFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

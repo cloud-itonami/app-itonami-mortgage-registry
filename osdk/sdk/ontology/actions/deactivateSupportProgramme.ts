@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateSupportProgramme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coverageRatioPercent: {
-      displayName: 'CoverageRatioPercent';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
       type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    effectiveFrom: {
-      displayName: 'EffectiveFrom';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -53,17 +53,29 @@ export namespace deactivateSupportProgramme {
       nullable: false;
       type: 'string';
     };
-    incomeLimitThreshold: {
-      displayName: 'IncomeLimitThreshold';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastUpdated: {
+      displayName: 'LastUpdated';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    programmeCode: {
+      displayName: 'ProgrammeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     programmeName: {
       displayName: 'ProgrammeName';
@@ -75,6 +87,12 @@ export namespace deactivateSupportProgramme {
       displayName: 'ProgrammeType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,14 +110,14 @@ export namespace deactivateSupportProgramme {
   };
 
   /**
-   * Mark a support programme as inactive, halting new eligibility assessments.
+   * Set a support programme to inactive status, recording the deactivation timestamp and reason for retirement.
    */
   export interface Params {
-    readonly coverageRatioPercent: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly effectiveFrom?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +127,19 @@ export namespace deactivateSupportProgramme {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly incomeLimitThreshold?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly programmeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly programmeName: ActionParam.PrimitiveType<'string'>;
 
     readonly programmeType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace deactivateSupportProgramme {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a support programme as inactive, halting new eligibility assessments.
+     * Set a support programme to inactive status, recording the deactivation timestamp and reason for retirement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateSupportProgramme.Params,
@@ -140,30 +164,33 @@ export namespace deactivateSupportProgramme {
 }
 
 /**
- * Mark a support programme as inactive, halting new eligibility assessments.
+ * Set a support programme to inactive status, recording the deactivation timestamp and reason for retirement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} coverageRatioPercent
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveFrom]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [incomeLimitThreshold]
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} programmeCode
  * @param {ActionParam.PrimitiveType<"string">} programmeName
  * @param {ActionParam.PrimitiveType<"string">} programmeType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateSupportProgramme extends ActionDefinition<deactivateSupportProgramme.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateSupportProgramme';
-    description: 'Mark a support programme as inactive, halting new eligibility assessments.';
+    description: 'Set a support programme to inactive status, recording the deactivation timestamp and reason for retirement.';
     displayName: 'Deactivate Support Programme';
     modifiedEntities: {
       SupportProgramme: {

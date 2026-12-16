@@ -19,27 +19,36 @@ import type {
 
 export namespace MortgageProcedure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'estimatedDurationDays'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPubliclyRegisterable'
-    | 'mandatoryStepCount'
+    | 'mandatoryNotary'
+    | 'ontologyVerificationState'
+    | 'procedureCategory'
+    | 'procedureCode'
     | 'procedureName'
-    | 'procedurePhase'
-    | 'requiresNotary'
+    | 'registrationRequired'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly jurisdiction: $SingleLinkAccessor<Jurisdiction>;
-    readonly operatingOrganization: $SingleLinkAccessor<Organization>;
+    readonly organization: $SingleLinkAccessor<Organization>;
     readonly steps: ProcedureStep.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace MortgageProcedure {
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyRegisterable'
+     *   display name: 'MandatoryNotary'
      */
-    readonly isPubliclyRegisterable: $PropType['boolean'] | undefined;
+    readonly mandatoryNotary: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MandatoryStepCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mandatoryStepCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcedureCategory'
+     */
+    readonly procedureCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcedureCode'
+     */
+    readonly procedureCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +118,15 @@ export namespace MortgageProcedure {
     /**
      *   property status: active
      *
-     *   display name: 'ProcedurePhase'
+     *   display name: 'RegistrationRequired'
      */
-    readonly procedurePhase: $PropType['string'] | undefined;
+    readonly registrationRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresNotary'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresNotary: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +169,7 @@ export interface MortgageProcedure extends $ObjectTypeDefinition {
     strictProps: MortgageProcedure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MortgageProcedure';
-    description: 'A documented step-by-step procedure for originating, securing, or perfecting a mortgage loan within a jurisdiction.';
+    description: 'A documented procedure for originating, perfecting, or discharging a mortgage within a specific jurisdiction.';
     displayName: 'Mortgage Procedure';
     icon: {
       type: 'blueprint';
@@ -157,20 +178,26 @@ export interface MortgageProcedure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       jurisdiction: $ObjectMetadata.Link<Jurisdiction, false>;
-      operatingOrganization: $ObjectMetadata.Link<Organization, false>;
+      organization: $ObjectMetadata.Link<Organization, false>;
       steps: $ObjectMetadata.Link<ProcedureStep, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +237,27 @@ export interface MortgageProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyRegisterable'
+       *   display name: 'MandatoryNotary'
        */
-      isPubliclyRegisterable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mandatoryNotary: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MandatoryStepCount'
+       *   display name: 'OntologyVerificationState'
        */
-      mandatoryStepCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcedureCategory'
+       */
+      procedureCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcedureCode'
+       */
+      procedureCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +267,15 @@ export interface MortgageProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProcedurePhase'
+       *   display name: 'RegistrationRequired'
        */
-      procedurePhase: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresNotary'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresNotary: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

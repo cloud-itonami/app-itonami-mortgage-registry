@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyJurisdictionCatalog {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catalogVersion: {
+      displayName: 'CatalogVersion';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currencyCode: {
-      displayName: 'CurrencyCode';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,8 +65,8 @@ export namespace verifyJurisdictionCatalog {
       nullable: false;
       type: 'string';
     };
-    lastVerifiedAt: {
-      displayName: 'LastVerifiedAt';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -69,6 +75,18 @@ export namespace verifyJurisdictionCatalog {
       displayName: 'LegalSystemFamily';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,14 @@ export namespace verifyJurisdictionCatalog {
   };
 
   /**
-   * Re-verify the jurisdiction record against official sources and update the lastVerifiedAt timestamp.
+   * Trigger a catalog integrity check for a jurisdiction, validating that all linked procedures, programmes, and organizations have consistent versions.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly currencyCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly catalogVersion?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +125,13 @@ export namespace verifyJurisdictionCatalog {
 
     readonly jurisdictionName: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly legalSystemFamily: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace verifyJurisdictionCatalog {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-verify the jurisdiction record against official sources and update the lastVerifiedAt timestamp.
+     * Trigger a catalog integrity check for a jurisdiction, validating that all linked procedures, programmes, and organizations have consistent versions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyJurisdictionCatalog.Params,
@@ -132,29 +156,32 @@ export namespace verifyJurisdictionCatalog {
 }
 
 /**
- * Re-verify the jurisdiction record against official sources and update the lastVerifiedAt timestamp.
+ * Trigger a catalog integrity check for a jurisdiction, validating that all linked procedures, programmes, and organizations have consistent versions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [catalogVersion]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [currencyCode]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionName
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
  * @param {ActionParam.PrimitiveType<"string">} legalSystemFamily
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyJurisdictionCatalog extends ActionDefinition<verifyJurisdictionCatalog.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyJurisdictionCatalog';
-    description: 'Re-verify the jurisdiction record against official sources and update the lastVerifiedAt timestamp.';
+    description: 'Trigger a catalog integrity check for a jurisdiction, validating that all linked procedures, programmes, and organizations have consistent versions.';
     displayName: 'Verify Jurisdiction Catalog';
     modifiedEntities: {
       Jurisdiction: {

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MortgageProcedure } from './MortgageProcedure.js';
+import type { EligibilityCriterion } from './EligibilityCriterion.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,47 @@ import type {
 
 export namespace ProcedureStep {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'documentationRequired'
     | 'egressPermitted'
     | 'entityId'
     | 'estimatedDurationHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'requiredDocumentCount'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stepDescription'
+    | 'stepName'
     | 'stepOrder'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly procedure: $SingleLinkAccessor<MortgageProcedure>;
+    readonly requiredCriteria: EligibilityCriterion.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocumentationRequired'
+     */
+    readonly documentationRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +92,33 @@ export namespace ProcedureStep {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'LastUpdated'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredDocumentCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiredDocumentCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StepDescription'
      */
     readonly stepDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StepName'
+     */
+    readonly stepName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface ProcedureStep extends $ObjectTypeDefinition {
     strictProps: ProcedureStep.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcedureStep';
-    description: 'An individual mandatory or optional step within a mortgage procedure, including responsible party and documentation requirements.';
+    description: 'An individual step within a mortgage procedure, ordered sequentially, with eligibility criteria and documentation requirements.';
     displayName: 'Procedure Step';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface ProcedureStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       procedure: $ObjectMetadata.Link<MortgageProcedure, false>;
+      requiredCriteria: $ObjectMetadata.Link<EligibilityCriterion, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +192,21 @@ export interface ProcedureStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocumentationRequired'
+       */
+      documentationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +240,33 @@ export interface ProcedureStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'LastUpdated'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredDocumentCount'
+       *   display name: 'OntologyVerificationState'
        */
-      requiredDocumentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StepDescription'
        */
       stepDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StepName'
+       */
+      stepName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

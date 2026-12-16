@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Jurisdiction } from './Jurisdiction.js';
-import type { EligibilityCriterion } from './EligibilityCriterion.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +17,24 @@ import type {
 
 export namespace SupportProgramme {
   export type PropertyKeys =
-    | 'coverageRatioPercent'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
-    | 'effectiveFrom'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incomeLimitThreshold'
     | 'isActive'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'programmeCode'
     | 'programmeName'
     | 'programmeType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly criteria: EligibilityCriterion.ObjectSet;
     readonly jurisdiction: $SingleLinkAccessor<Jurisdiction>;
   }
 
@@ -41,21 +42,21 @@ export namespace SupportProgramme {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageRatioPercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageRatioPercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveFrom'
-     */
-    readonly effectiveFrom: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +84,27 @@ export namespace SupportProgramme {
     /**
      *   property status: active
      *
-     *   display name: 'IncomeLimitThreshold'
-     */
-    readonly incomeLimitThreshold: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProgrammeCode'
+     */
+    readonly programmeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,6 +117,12 @@ export namespace SupportProgramme {
      *   display name: 'ProgrammeType'
      */
     readonly programmeType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +165,7 @@ export interface SupportProgramme extends $ObjectTypeDefinition {
     strictProps: SupportProgramme.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupportProgramme';
-    description: 'A public or quasi-public support programme (guarantee, subsidy, first-home scheme) available within a jurisdiction for mortgage borrowers.';
+    description: 'A public or quasi-public programme offering financial assistance, guarantees, or subsidies related to mortgage origination within a jurisdiction.';
     displayName: 'Support Programme';
     icon: {
       type: 'blueprint';
@@ -155,13 +174,12 @@ export interface SupportProgramme extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      criteria: $ObjectMetadata.Link<EligibilityCriterion, true>;
       jurisdiction: $ObjectMetadata.Link<Jurisdiction, false>;
     };
     pluralDisplayName: '';
@@ -171,21 +189,21 @@ export interface SupportProgramme extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageRatioPercent'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageRatioPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveFrom'
-       */
-      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +231,27 @@ export interface SupportProgramme extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncomeLimitThreshold'
-       */
-      incomeLimitThreshold: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProgrammeCode'
+       */
+      programmeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,6 +264,12 @@ export interface SupportProgramme extends $ObjectTypeDefinition {
        *   display name: 'ProgrammeType'
        */
       programmeType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
